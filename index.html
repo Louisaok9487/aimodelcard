@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Safety & Performance Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #ecf0f1;
+            --text-color: #333;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--secondary-color);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .disclaimer {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.85em;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-low {
+            background-color: var(--success-color);
+        }
+
+        .badge-medium {
+            background-color: var(--warning-color);
+        }
+
+        .badge-high {
+            background-color: var(--danger-color);
+        }
+
+        .link-btn {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-size: 0.85em;
+        }
+
+        .legend h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .legend ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AI Model Safety & Performance Dashboard</h1>
+        <div class="subtitle">Comprehensive Overview of Major LLMs and Generative Models (2025-2026 Context)</div>
+    </header>
+
+    <div class="disclaimer">
+        <strong>Note:</strong> Data below is illustrative. Bias, toxicity, and hallucination metrics are qualitative estimates based on available literature and community feedback. For precise quantitative benchmarks, refer to official model cards and independent safety reports (e.g., HELM, AIR-Bench) [1][2]. The EU AI Act risk tiers are also indicated where applicable [3].
+    </div>
+
+    <div class="table-responsive">
+        <table id="modelsTable">
+            <thead>
+                <tr>
+                    <th>Model Name</th>
+                    <th>Developer</th>
+                    <th>Category</th>
+                    <th>Model Card Link</th>
+                    <th>Bias Risk</th>
+                    <th>Toxicity Risk</th>
+                    <th>Hallucination Risk</th>
+                    <th>Safety Framework</th>
+                    <th>EU AI Act Tier</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1: OpenAI -->
+                <tr>
+                    <td><strong>GPT-4o</strong></td>
+                    <td>OpenAI</td>
+                    <td>Text/Vision/Audio</td>
+                    <td><a href="https://platform.openai.com/docs/models/gpt-4o" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Red Teaming, RLHF</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 2: Anthropic -->
+                <tr>
+                    <td><strong>Claude 3.5 Sonnet</strong></td>
+                    <td>Anthropic</td>
+                    <td>Text/Vision</td>
+                    <td><a href="https://www.anthropic.com/research" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Very Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Constitutional AI</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 3: Google -->
+                <tr>
+                    <td><strong>Gemini 1.5 Pro</strong></td>
+                    <td>Google DeepMind</td>
+                    <td>Text/Vision/Audio</td>
+                    <td><a href="https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Frontier Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 4: Meta -->
+                <tr>
+                    <td><strong>Llama 3.1</strong></td>
+                    <td>Meta</td>
+                    <td>Text</td>
+                    <td><a href="https://ai.meta.com/blog/meta-llama-3/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Responsible Use Guide</td>
+                    <td>Minimal/Low</td>
+                </tr>
+                <!-- Row 5: Mistral -->
+                <tr>
+                    <td><strong>Mistral Large 2</strong></td>
+                    <td>Mistral AI</td>
+                    <td>Text</td>
+                    <td><a href="https://mistral.ai/news/mistral-large-2411/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Enterprise Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 6: Qwen -->
+                <tr>
+                    <td><strong>Qwen 2.5</strong></td>
+                    <td>Alibaba Group</td>
+                    <td>Text/Coding</td>
+                    <td><a href="https://qwenlm.github.io/blog/qwen2.5/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Open Source Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 7: Yi -->
+                <tr>
+                    <td><strong>Yi 1.5</strong></td>
+                    <td>01.AI</td>
+                    <td>Text</td>
+                    <td><a href="https://01.ai/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Open Weights Policy</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 8: Cohere -->
+                <tr>
+                    <td><strong>Command R+</strong></td>
+                    <td>Cohere</td>
+                    <td>Text/Enterprise</td>
+                    <td><a href="https://docs.cohere.com/docs/command-r" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>RAG Optimization</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 9: Databricks -->
+                <tr>
+                    <td><strong>DBRX</strong></td>
+                    <td>Databricks</td>
+                    <td>Text</td>
+                    <td><a href="https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>MoE Architecture</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 10: Microsoft -->
+                <tr>
+                    <td><strong>Phi-3 Mini</strong></td>
+                    <td>Microsoft</td>
+                    <td>Text/Edge</td>
+                    <td><a href="https://azure.microsoft.com/en-us/products/phi-3" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Small Scale Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 11: Groq -->
+                <tr>
+                    <td><strong>Llama 3 (Groq)</strong></td>
+                    <td>Groq</td>
+                    <td>Text (Inference)</td>
+                    <td><a href="https://wow.groq.com/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Inference Hardware</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 12: TII -->
+                <tr>
+                    <td><strong>Falcon 3</strong></td>
+                    <td>TII</td>
+                    <td>Text</td>
+                    <td><a href="https://www.tii.ae/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Open Research</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 13: Upstage -->
+                <tr>
+                    <td><strong>SOLAR 10.7B</strong></td>
+                    <td>Upstage</td>
+                    <td>Text</td>
+                    <td><a href="https://www.upstage.ai/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Open Weights</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 14: Aya -->
+                <tr>
+                    <td><strong>Aya Expanse</strong></td>
+                    <td>Cohere</td>
+                    <td>Text/Multilingual</td>
+                    <td><a href="https://docs.cohere.com/docs/aya-expanse" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Multilingual Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 15: Jamba -->
+                <tr>
+                    <td><strong>Jamba</strong></td>
+                    <td>AI21 Labs</td>
+                    <td>Text/Hybrid</td>
+                    <td><a href="https://www.ai21.com/blog/introducing-jamba" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Jamba Architecture</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 16: Yandex -->
+                <tr>
+                    <td><strong>YandexGPT 4</strong></td>
+                    <td>Yandex</td>
+                    <td>Text</td>
+                    <td><a href="https://yandex.cloud/en/docs/speechkit/yandexgpt" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Russian Market Focus</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 17: Baichuan -->
+                <tr>
+                    <td><strong>Baichuan 2</strong></td>
+                    <td>Baichuan Intelligent</td>
+                    <td>Text</td>
+                    <td><a href="https://www.baichuan-ai.com/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Open Source</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 18: InternLM -->
+                <tr>
+                    <td><strong>InternLM 2</strong></td>
+                    <td>Shanghai AI Lab</td>
+                    <td>Text</td>
+                    <td><a href="https://internlm.shanghaitech.edu.cn/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Open Source</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 19: Stable Diffusion -->
+                <tr>
+                    <td><strong>SDXL / SD3</strong></td>
+                    <td>Stability AI</td>
+                    <td>Image Gen</td>
+                    <td><a href="https://stability.ai/stable-diffusion" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Content Filters</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 20: Midjourney -->
+                <tr>
+                    <td><strong>Midjourney v6</strong></td>
+                    <td>Midjourney</td>
+                    <td>Image Gen</td>
+                    <td><a href="https://www.midjourney.com/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Discord-Based Safety</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 21: Suno -->
+                <tr>
+                    <td><strong>Suno v3</strong></td>
+                    <td>Suno AI</td>
+                    <td>Audio Gen</td>
+                    <td><a href="https://suno.com/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Content Policy</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+                <!-- Row 22: Suno -->
+                <tr>
+                    <td><strong>Kling</strong></td>
+                    <td>Kuaishou</td>
+                    <td>Video Gen</td>
+                    <td><a href="https://klingai.com/" class="link-btn" target="_blank">View</a></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td><span class="badge badge-low">Low</span></td>
+                    <td>Realistic Synthesis</td>
+                    <td>High-Risk (GPAI)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="legend">
+        <h3>Legend & Methodology</h3>
+        <ul>
+            <li><strong>Bias Risk:</strong> Estimated potential for discriminatory or skewed outputs based on training data.</li>
+            <li><strong>Toxicity Risk:</strong> Estimated likelihood of generating harmful, offensive, or unsafe content.</li>
+            <li><strong>Hallucination Risk:</strong> Estimated frequency of factual inaccuracies or fabricated information.</li>
+            <li><strong>EU AI Act Tier:</strong> Classification based on the EU AI Act's risk framework, with General-Purpose AI (GPAI) models facing specific obligations [3].</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
